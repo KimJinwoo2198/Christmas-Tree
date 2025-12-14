@@ -31,12 +31,6 @@ div {
     drop-shadow(0 0 6px rgba(255, 255, 255, 0.08));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #snow-canvas {
-    display: none;
-  }
-}
-
 .a3d {
   position: relative;
   z-index: 1;

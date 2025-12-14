@@ -2,14 +2,6 @@
   const canvas = document.getElementById("snow-canvas");
   if (!(canvas instanceof HTMLCanvasElement)) return;
 
-  const params = new URLSearchParams(location.search);
-  if (params.get("snow") === "0") return;
-
-  const prefersReducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  if (prefersReducedMotion) return;
-
   const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
   if (!ctx) return;
 

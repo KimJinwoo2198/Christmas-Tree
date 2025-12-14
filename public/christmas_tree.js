@@ -63,8 +63,11 @@
     const cy = size / 2;
 
     const g = c.createRadialGradient(cx, cy, 0, cx, cy, radiusPx + blurPx);
-    g.addColorStop(0, "rgba(255,255,255,0.95)");
-    g.addColorStop(radiusPx / (radiusPx + blurPx + 1e-6), "rgba(255,255,255,0.55)");
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(
+      radiusPx / (radiusPx + blurPx + 1e-6),
+      "rgba(255,255,255,0.72)"
+    );
     g.addColorStop(1, "rgba(255,255,255,0)");
 
     c.fillStyle = g;
@@ -74,7 +77,7 @@
 
     // tiny highlight for "crystal" feel
     c.globalCompositeOperation = "lighter";
-    c.fillStyle = "rgba(255,255,255,0.22)";
+    c.fillStyle = "rgba(255,255,255,0.32)";
     c.beginPath();
     c.arc(cx - radiusPx * 0.25, cy - radiusPx * 0.25, radiusPx * 0.55, 0, Math.PI * 2);
     c.fill();
@@ -107,9 +110,9 @@
 
   function computeTargetCount() {
     // density per CSS pixel^2
-    const baseDensity = 0.00012;
+    const baseDensity = 0.00018;
     const base = Math.round(w * h * baseDensity * qualityFactor);
-    return clamp(base, 180, 850);
+    return clamp(base, 240, 1100);
   }
 
   function pickLayer(z) {
@@ -124,12 +127,12 @@
     const layer = pickLayer(z);
 
     // size in CSS px (will be multiplied by dpr during draw)
-    const r = lerp(0.7, 2.8, z) * rand(0.9, 1.15);
+    const r = lerp(0.9, 3.6, z) * rand(0.9, 1.18);
 
     // base fall speed in CSS px/s
     const vy = lerp(18, 140, z) * rand(0.85, 1.15);
 
-    const alpha = lerp(0.25, 0.95, z) * rand(0.75, 1.05);
+    const alpha = lerp(0.35, 1.0, z) * rand(0.8, 1.08);
 
     const wobbleAmp = lerp(6, 28, z) * rand(0.7, 1.2);
     const phaseSpeed = lerp(0.8, 2.6, z) * rand(0.7, 1.3);
@@ -146,7 +149,7 @@
       drift: rand(-1, 1),
       phase: rand(0, Math.PI * 2),
       phaseSpeed,
-      alpha: clamp(alpha, 0.08, 1),
+      alpha: clamp(alpha, 0.12, 1),
       wobbleAmp,
       stretch,
       layer,
